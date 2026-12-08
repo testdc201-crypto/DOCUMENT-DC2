@@ -67,6 +67,99 @@ main{flex:1}
 #toast div{background:#333;color:#fff;padding:9px 14px;border-left:5px solid #2e9d57;max-width:360px}#toast div.e{border-color:#d03a3a}
 #rt-status.on{background:#e8f5e9!important;color:#1b5e20!important}
 #rt-status.off{background:#ffebee!important;color:#b71c1c!important}
+</style>
+<style>
+/* === OFFICE STYLE === */
+:root{--bd:#c4bfb2;--mt:#6f6b61;--bg:#f2efe8;--ink:#26282b;--ac:#2f4858}
+body{background:var(--bg);color:var(--ink);line-height:1.45}
+nav{background:#e6e2d6;border-right:1px solid var(--bd);width:200px;padding-top:10px}
+nav a{color:#33373a;border-left:4px solid transparent;padding:11px 16px}
+nav a:hover{background:#dcd8cb}
+nav a.on{background:#fffefb;border-left-color:var(--ac);color:var(--ink)}
+header{background:#fffefb;border-bottom:1px solid var(--bd);padding:10px 22px}
+header h1{color:var(--ink);letter-spacing:.08em}
+main{padding:20px 22px}
+button{border:1px solid #8d887b;background:#fbfaf6;color:var(--ink);padding:6px 14px}
+button:hover:not(:disabled){background:#ebe7dc}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+button.pri:hover:not(:disabled){background:#243a47}
+input,select,textarea{border:1px solid #8d887b;background:#fffefb}
+input:focus,select:focus,textarea:focus{outline:2px solid #9fb3bf;outline-offset:0}
+.card{background:#fffefb;border:1px solid var(--bd);padding:16px}
+.card h3,.cab h3{color:#3d4145;border-bottom:1px solid var(--bd);padding-bottom:6px}
+.stat{background:#fffefb;border:1px solid var(--bd)}
+th{background:#e8e4d8;color:#33373a}
+th,td{border:1px solid var(--bd)}
+tr[data-id]:hover{background:#f3efe2}
+.chip{background:#fffefb;border-color:#8d887b}
+.bb{background:var(--ac);height:14px}
+.frame{background:#d3d6d8;border:4px solid #6d747a;padding:10px 8px 2px}
+.row{background:#bfc4c8;padding:8px 8px 0;gap:3px}
+.plank{height:7px;background:#8a9197}
+.tag{color:#55595d}
+.f{border:1px solid #6d747a;border-left:6px solid var(--c);border-right:6px solid var(--c);background:#fffefb}
+.f:hover{background:#f3efe2}
+.lv{background:#fffefb;border-bottom:1px solid #6d747a}
+.nm span{color:#33373a}
+.dot{box-shadow:none}
+.f.hit{outline:3px solid #d9822b;outline-offset:2px;box-shadow:none}
+.dlg{background:#fffefb;border:2px solid #3d4145;padding:18px}
+#ov1,#ov2{background:rgba(30,30,25,.4)}
+#toast div{background:#33373a}
+#hdr-st{border-radius:0;padding:3px 10px}
+#rt-status{border-radius:0!important;padding:3px 10px}
+.kv div{background:#faf8f2}
+.badge{border-radius:0}
+#ver{background:transparent;border-top:1px solid var(--bd);color:var(--mt)}
+
+/* === SLIDING GLASS CABINET === */
+.cab h3{display:flex;align-items:center;gap:8px}
+.dtg{font-size:12px;padding:3px 12px}
+.cabx{position:relative;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.ctop{height:16px;background:linear-gradient(#b3b8b3,#8e938f);border:1px solid #666b68;border-bottom:0;cursor:pointer}
+.cbody{background:#9aa09b;border:1px solid #666b68;border-top:0;padding:0 14px}
+.cin{position:relative;background:linear-gradient(90deg,#74765f,#a5a68c 7%,#a5a68c 93%,#74765f);border-left:2px solid #5d5f4d;border-right:2px solid #5d5f4d;padding:8px 6px 0}
+.cin .shelf{margin-bottom:6px}
+.cin .tag{color:#3f4132;padding:0 6px 2px}
+.cin .row{background:none;padding:4px 4px 0}
+.cin .plank{height:8px;background:linear-gradient(#d3d2ab,#b0af86);border:1px solid #76775f}
+.cbase{height:12px;margin:0 8px;background:#868b87;border:1px solid #666b68;border-top:0}
+.doors{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.door{position:absolute;top:0;bottom:0;width:52%;border:9px solid #c4c39c;background:linear-gradient(115deg,rgba(255,255,255,.30) 0 16%,rgba(255,255,255,0) 16% 28%,rgba(255,255,255,.14) 28% 31%,rgba(255,255,255,0) 31%),rgba(138,176,188,.24);box-shadow:inset 0 0 0 2px #8e8d6b;transition:transform .8s cubic-bezier(.65,0,.25,1);pointer-events:auto;cursor:pointer}
+.dl{left:0}.dr{right:0;z-index:2}
+.door::after{content:"";position:absolute;top:40%;width:9px;height:60px;background:#dcdbc8;border:1px solid #5d5f4d}
+.dl::after{right:5px}.dr::after{left:5px}
+.dr::before{content:"";position:absolute;left:15px;top:46%;width:16px;height:26px;background:#d5d5ce;border:1px solid #555}
+.cabx.open .dl{transform:translateX(-103%)}
+.cabx.open .dr{transform:translateX(103%)}
+.cabx.open .door{pointer-events:none}
+.f{transition:transform .5s cubic-bezier(.3,.9,.3,1),box-shadow .5s}
+.f:hover{transform:translateY(-6px)}
+.f.pull{transform:translateY(-36px) scale(1.07);z-index:6;box-shadow:0 14px 14px rgba(0,0,0,.38)}
+.dlg.wide{position:relative}
+.dlg.wide.unfold{transform-origin:center bottom;animation:fz .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fz{from{opacity:0;transform:perspective(1600px) translateY(50px) scale(.55) rotateX(10deg)}to{opacity:1;transform:none}}
+.dlg.wide.unfold::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 35%),var(--fc);border-right:2px solid rgba(0,0,0,.35);transform-origin:left center;animation:cv .9s .3s cubic-bezier(.55,0,.25,1) both}
+@keyframes cv{0%{transform:perspective(1800px) rotateY(0);opacity:1}80%{opacity:1}100%{transform:perspective(1800px) rotateY(-115deg);opacity:0}}
+/* === WHITE THEME === */
+:root{--bd:#dcdfe3;--mt:#6b7280;--bg:#f7f8fa;--ink:#1f2328;--ac:#2b2f36}
+nav{background:#fff;border-right:1px solid var(--bd)}
+nav a{color:#2b2f36}
+nav a:hover{background:#f1f3f5}
+nav a.on{background:#f1f3f5;border-left-color:var(--ac)}
+header{background:#fff}
+button{background:#fff;border-color:#c5cad1}
+button:hover:not(:disabled){background:#f1f3f5}
+button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+button.pri:hover:not(:disabled){background:#14171b}
+input,select,textarea{background:#fff;border-color:#c5cad1}
+.card,.stat,.dlg,.chip{background:#fff}
+th{background:#f1f3f5;color:#2b2f36}
+tr[data-id]:hover{background:#f6f7f9}
+.kv div{background:#fafbfc}
+.bb{background:var(--ac)}
+.dlg{border-color:#2b2f36}
+.cin .tag{display:none}
 </style></head><body>
 <nav>
 <a data-v="dash" onclick="go('dash')">DASHBOARD</a><a data-v="cab" onclick="go('cab')">DOCUMENT CABINET</a><a data-v="search" onclick="go('search')">SEARCH DOCUMENT</a><a data-v="data" onclick="go('data')">DATA MANAGEMENT</a><a data-v="bk" onclick="go('bk')">BACKUP &amp; RESTORE</a><a data-v="set" onclick="go('set')">SETTINGS</a>
@@ -74,7 +167,7 @@ main{flex:1}
 </nav>
 <div class="wrap"><header><h1 id="proj">DOCUMENT DC2</h1>
 <span id="rt-status" style="font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;margin-left:10px;background:#fff8e1;color:#f57f17">CONNECTING...</span>
-<span class="sp"></span><span id="hdr-st" class="ok">SAVED</span><button id="bSave" class="pri" onclick="save()">SAVE CHANGES</button><button id="bDisc" onclick="discard()">DISCARD CHANGES</button></header><main id="main"></main><footer id="ver">UP V 1.1.1.4</footer></div>
+<span class="sp"></span><span id="hdr-st" class="ok">SAVED</span><button id="bSave" class="pri" onclick="save()">SAVE CHANGES</button><button id="bDisc" onclick="discard()">DISCARD CHANGES</button></header><main id="main"></main><footer id="ver">UPD v1.8.12.26</footer></div>
 <div id="ov1"></div><div id="ov2"></div><div id="toast"></div>
 <script id="seed" type="application/json">null</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -151,7 +244,8 @@ function ctl(){return`<div class="bar"><b>VIEW</b>`+[[0,'ALL CABINETS'],[1,'CABI
 <div class="bar mt"><i class="dot grn" style="position:static;display:inline-block"></i> Available <i class="dot yel" style="position:static;display:inline-block"></i> Near full <i class="dot red" style="position:static;display:inline-block"></i> Full <i class="dot g0" style="position:static;display:inline-block"></i> Not set</div>`}
 function cabs(){const cs=CF?[CF]:[1,2];return`<div class="cabs" style="--fh:${170*ZM}px">`+cs.map(c=>{const fs=W.folders.filter(f=>f.cab==c);
 const mx=Math.max(...'TMB'.split('').map(s=>fs.filter(f=>f.shelf==s).length),1);
-return`<section class="cab" style="flex:${mx} 1 0"><h3>CABINET ${c}<small>${fs.length} FOLDERS</small></h3><div class="frame">`+'TMB'.split('').map(s=>`<div class="shelf"><div class="tag">${SH[s]}</div><div class="row">${fs.filter(f=>f.shelf==s).map(fh).join('')}</div><div class="plank"></div></div>`).join('')+'</div></section>'}).join('')+'</div>'}
+return`<section class="cab" style="flex:${mx} 1 0"><h3>CABINET ${c}<small>${fs.length} FOLDERS</small> <button class="dtg" onclick="event.stopPropagation();toggleCab(${c})">OPEN/CLOSE</button></h3><div class="cabx" id="cabx${c}"><div class="ctop" onclick="toggleCab(${c})"></div><div class="cbody"><div class="cin">`+'TMB'.split('').map(s=>`<div class="shelf"><div class="tag">${SH[s]}</div><div class="row">${fs.filter(f=>f.shelf==s).map(fh).join('')}</div><div class="plank"></div></div>`).join('')+`</div></div><div class="cbase"></div><div class="doors"><div class="door dl" onclick="toggleCab(${c})"></div><div class="door dr" onclick="toggleCab(${c})"></div></div></div></section>`}).join('')+'</div>'}
+function toggleCab(c){const el=$('cabx'+c);if(el)el.classList.toggle('open')}
 const sbox=()=>`<div class="card"><h3>SEARCH DOCUMENT CODE</h3><div class="bar"><span id="sgw"><input id="sq" autocomplete="off" style="width:320px" value="${E(Q)}" placeholder="Document code" oninput="sg()" onfocus="sg()" onkeydown="skey(event)"><div id="sg"></div></span><button class="pri" onclick="sub()">SEARCH</button></div></div>`;
 const chips=(k,t)=>{const a=W.folders.filter(f=>st(f).k==k);return`<div class="card"><h3>${t} (${a.length})</h3>`+(a.length?a.map(f=>`<span class="chip" data-id="${f.id}">C${f.cab} ${f.shelf} NO.${f.no} ${E(f.name)}</span>`).join(''):'<span class="mt">None</span>')+'</div>'};
 const VW={};
@@ -176,8 +270,8 @@ function restore(){ask('Load the backup into working data? Current unsaved chang
 VW.set=()=>{const s=W.settings;return`<div class="card"><h3>SETTINGS</h3><div class="fm"><label>Project name</label><input id="s-name" value="${E(s.name)}"><label>Near-full threshold, % of capacity (${s.near==null?'NOT SET':s.near+'%'})</label><input id="s-near" type="number" min="1" max="100" value="${s.near==null?'':s.near}" placeholder="NOT SET"><label>Full threshold, % of capacity (${s.full==null?'NOT SET':s.full+'%'}) - a folder is always FULL at 100% of its capacity</label><input id="s-full" type="number" min="1" max="100" value="${s.full==null?'':s.full}" placeholder="NOT SET"><label>Date format</label><select id="s-fmt">${['DD/MM/YYYY','YYYY-MM-DD','DD MMM YYYY'].map(x=>`<option ${s.fmt==x?'selected':''}>${x}</option>`).join('')}</select><label>Default folder color</label><input id="s-col" type="color" value="${s.color}"><label><input type="checkbox" id="s-bak" style="width:auto" ${s.bak?'checked':''}> Create backup before Excel import</label></div><p class="mt">Folder capacity is never set here. Set it per folder with EDIT FOLDER.</p><div class="bar"><button class="pri" onclick="saveSet()">SAVE</button><button onclick="render()">CANCEL</button></div></div>`};
 function saveSet(){const nm=$('s-name').value.trim();if(!nm)return toast('PROJECT NAME REQUIRED',1);const g=i=>{const v=$(i).value.trim();if(v==='')return null;const n=+v;return Number.isInteger(n)&&n>=1&&n<=100?n:NaN},a=g('s-near'),b=g('s-full');if(Number.isNaN(a)||Number.isNaN(b))return toast('THRESHOLD MUST BE A WHOLE NUMBER 1-100',1);if(a!=null&&b!=null&&a>=b)return toast('NEAR-FULL THRESHOLD MUST BE LOWER THAN FULL THRESHOLD',1);Object.assign(W.settings,{name:nm,near:a,full:b,fmt:$('s-fmt').value,color:$('s-col').value,bak:$('s-bak').checked});save()}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-id]');if(t)openF(t.dataset.id)});
-function openF(id){curF=id;editing=false;fmodal()}
-function fmodal(){const f=cf(),s=st(f),col={grn:'#2e9d57',yel:'#b38f00',red:'#d03a3a',g0:'#7d838a'}[s.k];const kv=(a,b)=>`<div><small>${a}</small>${b}</div>`;const form=editing?`<div class="card fm" style="max-width:none"><h3>EDIT FOLDER</h3><label>Folder Name</label><input id="ef-name" value="${E(f.name)}"><label>Folder Number</label><input id="ef-no" type="number" min="1" value="${f.no}"><label>Confidentiality Level</label><select id="ef-lv">${[['','Blank'],['CONFIDENTIAL','CONFIDENTIAL'],['SECRET','SECRET']].map(o=>`<option value="${o[0]}" ${f.level==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><label>MAXIMUM CAPACITY (set by you; blank = NOT SET)</label><input id="ef-cap" type="number" min="1" value="${f.cap==null?'':f.cap}" placeholder="NOT SET"><label>Folder Color</label><input id="ef-col" type="color" value="${f.color||W.settings.color}"><p class="mt">Cabinet and shelf position cannot be changed.</p></div>`:'';show('ov1',`<div class="dlg wide"><h3 style="font-size:18px">${E(f.name)} <span class="badge" style="background:${col}">${s.t}</span> <span class="${dirty()?'bad':'ok'}" style="font-size:12px">${dirty()?'UNSAVED CHANGES':'SAVED'}</span></h3><div class="kv">${kv('Cabinet Number',f.cab)}${kv('Shelf Position',SH[f.shelf])}${kv('Folder ID',f.id)}${kv('Folder Number','NO.'+f.no)}${kv('Folder Name',E(f.name))}${kv('Confidentiality Level',E(f.level)||'Blank')}${kv('Current Document Count',f.docs.length)}${kv('Maximum Capacity',f.cap==null?'NOT SET':f.cap)}${kv('Capacity Status',s.t)}</div>${form}<div class="bar"><button class="pri" onclick="addDoc()">ADD DOCUMENT</button><button class="pri" onclick="addMany()">ADD MULTIPLE</button><button onclick="editF()">EDIT FOLDER</button><button class="pri" onclick="saveF()">SAVE</button><button onclick="cancelF()">CANCEL</button><span class="sp"></span><button onclick="closeF()">BACK TO CABINET</button></div><table><tr><th>#</th><th>Document Code</th><th>Document Date</th><th>Action</th></tr>${f.docs.map((d,i)=>`<tr><td>${i+1}</td><td>${E(d.code)}</td><td>${fd(d.date)}</td><td><button onclick="editDoc('${f.id}','${d.id}')">EDIT</button> <button onclick="delDoc('${f.id}','${d.id}')">DELETE</button></td></tr>`).join('')||'<tr><td colspan="4">No documents in this folder</td></tr>'}</table></div>`)}
+function openF(id){curF=id;editing=false;fmodal(true)}
+function fmodal(an){const f=cf(),s=st(f),col={grn:'#2e9d57',yel:'#b38f00',red:'#d03a3a',g0:'#7d838a'}[s.k];const kv=(a,b)=>`<div><small>${a}</small>${b}</div>`;const form=editing?`<div class="card fm" style="max-width:none"><h3>EDIT FOLDER</h3><label>Folder Name</label><input id="ef-name" value="${E(f.name)}"><label>Folder Number</label><input id="ef-no" type="number" min="1" value="${f.no}"><label>Confidentiality Level</label><select id="ef-lv">${[['','Blank'],['CONFIDENTIAL','CONFIDENTIAL'],['SECRET','SECRET']].map(o=>`<option value="${o[0]}" ${f.level==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><label>MAXIMUM CAPACITY (set by you; blank = NOT SET)</label><input id="ef-cap" type="number" min="1" value="${f.cap==null?'':f.cap}" placeholder="NOT SET"><label>Folder Color</label><input id="ef-col" type="color" value="${f.color||W.settings.color}"><p class="mt">Cabinet and shelf position cannot be changed.</p></div>`:'';show('ov1',`<div class="dlg wide${an?' unfold':''}" style="--fc:${f.color||W.settings.color}"><h3 style="font-size:18px">${E(f.name)} <span class="badge" style="background:${col}">${s.t}</span> <span class="${dirty()?'bad':'ok'}" style="font-size:12px">${dirty()?'UNSAVED CHANGES':'SAVED'}</span></h3><div class="kv">${kv('Cabinet Number',f.cab)}${kv('Shelf Position',SH[f.shelf])}${kv('Folder ID',f.id)}${kv('Folder Number','NO.'+f.no)}${kv('Folder Name',E(f.name))}${kv('Confidentiality Level',E(f.level)||'Blank')}${kv('Current Document Count',f.docs.length)}${kv('Maximum Capacity',f.cap==null?'NOT SET':f.cap)}${kv('Capacity Status',s.t)}</div>${form}<div class="bar"><button class="pri" onclick="addDoc()">ADD DOCUMENT</button><button class="pri" onclick="addMany()">ADD MULTIPLE</button><button onclick="editF()">EDIT FOLDER</button><button class="pri" onclick="saveF()">SAVE</button><button onclick="cancelF()">CANCEL</button><span class="sp"></span><button onclick="closeF()">BACK TO CABINET</button></div><table><tr><th>#</th><th>Document Code</th><th>Document Date</th><th>Action</th></tr>${f.docs.map((d,i)=>`<tr><td>${i+1}</td><td>${E(d.code)}</td><td>${fd(d.date)}</td><td><button onclick="editDoc('${f.id}','${d.id}')">EDIT</button> <button onclick="delDoc('${f.id}','${d.id}')">DELETE</button></td></tr>`).join('')||'<tr><td colspan="4">No documents in this folder</td></tr>'}</table></div>`)}
 function editF(){editing=true;fmodal()}
 function closeF(){curF=null;editing=false;hide('ov1');render()}
 function cancelF(){editing=false;dirty()?discard():fmodal()}
