@@ -697,7 +697,7 @@ function newChar(kind,delay){const atl=ATL[kind];
     t:Math.random()*10,at:0,iv:'idle',hurry:false,dir:1,sq:{x:1,y:1},say:null,dizzy:0,shk:0,taps:[],st:{dir:0,n:0,t0:0,lx:0},vxs:0,vys:0,px:0,py:0,kick:0,zt:0,nt:0,hb:[0,0,0,0]}}
 function say(c,text,dur=2.4){c.say={text,t0:now(),dur}}
 function setAct(c,a,time){c.act=a;c.actT=time;c.zt=0;c.at=c.t;if(a==='idle')c.iv=pick(['idle','idle','idle','think','coffee','carry'])}
-function walkTo(c,p,x,next){if(!c.plan)c.hurry=Math.random()<.2;const [lo,hi]=vis(p);c.grx=clamp(x,lo,hi)-p.x1;c.onArrive=next||null;c.act='walk';c.actT=99}
+function walkTo(c,p,x,next){if(!c.plan)c.hurry=Math.random()<.2;if(c.rush)c.hurry=true;const [lo,hi]=vis(p);c.grx=clamp(x,lo,hi)-p.x1;c.onArrive=next||null;c.act='walk';c.actT=99}
 function land(c,p,nx){
   const hard=c.vy>760&&!c.dizzy;c.lt=.28;
   c.mode='ground';c.pel=p.el;c.y=p.y;c.rx=nx-p.x1;c.x=nx;c.sq={x:1.28,y:.7};puffAt(c.x,c.y,3);c.vx=0;
@@ -762,7 +762,7 @@ function climb(c,dt){
     const dx=cl.gx-c.x,dy=cl.gy-c.y,d=Math.hypot(dx,dy);if(d<4){startHang(c);return}
     c.x+=dx/d*66*dt;c.y+=dy/d*66*dt;c.dir=Math.sign(dx)||c.dir;return}
   const q=pmap.get(c.cl.el);if(!q){c.mode='air';c.vx=0;c.vy=0;say(c,'ว้าย!',1);return}
-  c.x=c.cl.side<0?q.x1-22:q.x2+22;c.y-=74*dt;c.dir=c.cl.side;
+  c.x=c.cl.side<0?q.x1-22:q.x2+22;c.y-=(c.rush?210:74)*dt;c.dir=c.cl.side;
   if(c.y<=q.y+2){const tx=c.cl.side<0?q.x1+36:q.x2-36;c.y=q.y+2;ballistic(c,tx,q.y);c.onLand=c.onLand||((c,p)=>{say(c,pick(L.top),2.2);confAt(c.x,c.y-40,10);heartAt(c.x,c.y-50,2)});}
 }
 function think(c,p){
@@ -865,7 +865,7 @@ function ground(c,dt){
   if(c.tagT>0)tagStep(c,p,dt);
   if(ball&&c.kick<=0&&Math.abs(ball.x-c.x)<26&&Math.abs(ball.y-c.y)<40&&c.act!=='sleep')kickBall(c);
   c.kick-=dt;
-  if(c.act==='walk'){const d=c.grx-c.rx;if(Math.abs(d)<2.5){const f=c.onArrive;c.onArrive=null;if(c.act==='walk')setAct(c,'idle',.3);if(f)f(c,p)}else{c.dir=Math.sign(d);c.rx+=c.dir*(c.hurry?100:50)*dt}}
+  if(c.act==='walk'){const d=c.grx-c.rx;if(Math.abs(d)<2.5){const f=c.onArrive;c.onArrive=null;if(c.act==='walk')setAct(c,'idle',.3);if(f)f(c,p)}else{c.dir=Math.sign(d);c.rx+=c.dir*(c.rush?280:c.hurry?100:50)*dt}}
   else if(c.act==='sleep'){c.zt-=dt;if(c.actT<=0)setAct(c,'idle',.5)}
   else if(c.act==='coffee'){c.zt-=dt;if(c.zt<=0){noteAt(c.x,c.y-c.hh);c.zt=.8}if(c.actT<=0)setAct(c,'idle',.5)}
   else if(c.act==='dance'||c.act==='cheer'){c.zt-=dt;if(c.zt<=0){noteAt(c.x,c.y-c.hh);c.zt=.35}if(c.actT<=0)setAct(c,'idle',.4)}
@@ -1012,7 +1012,7 @@ addEventListener('touchstart',e=>{if(hidden)return;const t=e.touches[0];if(t&&hi
 /* ---------- page reactions ---------- */
 const tt=document.getElementById('toast');
 if(tt)new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){const s=n.textContent||'';
-  if(n.classList&&n.classList.contains('e'))shockAll();else if(/SAVE SUCCESSFULLY|UPDATED FROM|IMPORTED|BACKUP LOADED/i.test(s))party()}}).observe(tt,{childList:true});
+  if(n.classList&&n.classList.contains('e')){if(!/SCRAP|NOT FOUND/i.test(s))shockAll()}else if(/SAVE SUCCESSFULLY|UPDATED FROM|IMPORTED|BACKUP LOADED/i.test(s))party()}}).observe(tt,{childList:true});
 function nearest(x,y){let b=null,bd=1e9;for(const c of chars){if(c.mode!=='ground')continue;const d=Math.hypot(c.x-x,c.y-y);if(d<bd){bd=d;b=c}}return b}
 document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('.f');if(!f||hidden)return;const c=nearest(e.clientX,e.clientY);if(c&&c.act!=='sleep'){setAct(c,'cheer',1.6);say(c,pick(['เปิดแฟ้มดูกัน!','ว้าว แฟ้มนั้นแหละ!','ขอดูด้วยๆ']),2)}});
 let lastTyped=0;document.addEventListener('input',e=>{if(e.target&&e.target.id==='sq'&&now()-lastTyped>8){lastTyped=now();const c=nearest(VW/2,VH/2);if(c&&c.act!=='sleep'){setAct(c,'idle',1.2);c.iv='think';say(c,pick(['หาเอกสารอยู่เหรอ?','เดี๋ยวช่วยหาด้วย!','รหัสอะไรน้า']),2.4)}}});
@@ -1020,10 +1020,61 @@ setInterval(()=>{if(hidden)return;const bad=document.getElementById('hdr-st'),rt
   if(rt&&rt.classList.contains('off')){setAct(c,'shock',1.2);say(c,'ออฟไลน์แล้ว! เน็ตหลุดหรือเปล่า?',2.8)}
   else if(bad&&bad.classList.contains('bad')){setAct(c,'wave',1.6);say(c,'อย่าลืมกด SAVE นะ!',2.6)}},24000);
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;if(e.key==='b'||e.key==='B')toggleBall();else if(e.key==='p'||e.key==='P')party()});
+/* ---------- search helper ---------- */
+let helpArrow=null,helpRun=0;
+function clearArrow(){if(helpArrow){helpArrow.a.remove();helpArrow=null}}
+function showArrow(f,label){clearArrow();const a=document.createElement('div');a.id='pk-arrow';
+  a.style.cssText='position:fixed;z-index:8;pointer-events:none;font:700 12px sans-serif;color:#fff;background:#e0334b;padding:3px 9px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.3);transform:translate(-50%,-100%);white-space:nowrap';
+  a.textContent='▼ '+label;document.body.appendChild(a);const h={a,t0:now()};helpArrow=h;
+  (function loop(){if(helpArrow!==h)return;if(!f.isConnected||now()-h.t0>9){clearArrow();return}
+    const r=f.getBoundingClientRect();a.style.left=(r.left+r.width/2)+'px';a.style.top=(r.top-3+Math.sin(now()*7)*4)+'px';requestAnimationFrame(loop)})()}
+function helpPoint(c,f,no,cn,run){
+  c.rush=false;if(run!==helpRun||!f.isConnected)return;
+  const r=f.getBoundingClientRect();c.dir=Math.sign(r.left+r.width/2-c.x)||c.dir;
+  setAct(c,'cheer',2.8);say(c,'เจอแล้ว! '+no+' ตู้ '+cn+' อยู่ตรงนี้!',3.6);confAt(c.x,c.y-50,12);heartAt(c.x,c.y-50,2);
+  showArrow(f,'แฟ้ม '+no);f.classList.add('pull');setTimeout(()=>f.classList.remove('pull'),1300);
+  const o=chars.find(x=>x!==c&&x.mode==='ground'&&x.act!=='sleep');
+  if(o)setTimeout(()=>{if(o.mode==='ground'){o.dir=Math.sign(c.x-o.x)||o.dir;setAct(o,'happy',1.8);say(o,pick(['เก่งมาก!','เจอแล้วๆ!','ว้าว~']),1.9)}},900)}
+function helpGo(c,cab,f,no,cn,run,n){
+  if(run!==helpRun||n>8||!f.isConnected){c.rush=false;return}
+  c.rush=true;
+  const retry=ms=>setTimeout(()=>helpGo(c,cab,f,no,cn,run,n+1),ms);
+  const fx=()=>{const r=f.getBoundingClientRect();return r.left+r.width/2};
+  if(c.mode==='held'||c.mode==='wait'||c.mode==='air'){retry(900);return}
+  if(c.mode==='climb'){c.mode='air';c.vx=0;c.vy=0;c.onLand=null;retry(1300);return}
+  c.plan=null;c.onArrive=null;c.onLand=null;
+  const p=pmap.get(c.pel);if(!p){retry(600);return}
+  const q=pmap.get(cab.querySelector('.ctop'));
+  const here=()=>{const q2=pmap.get(cab.querySelector('.ctop'));return q2};
+  if(q&&p===q){walkTo(c,p,fx(),(c)=>helpPoint(c,f,no,cn,run));return}
+  if(q){const pl=pickTarget(c,p,x=>x===q);
+    if(pl){say(c,'เดี๋ยวช่วยหาให้!',1.8);startPlan(c,p,pl,null,(c)=>helpGo(c,cab,f,no,cn,run,n+1));return}
+    if(p.kind!=='floor'){setAct(c,'crouch',.2);c.afterCrouch=()=>{c.mode='air';c.vx=rnd(-120,120);c.vy=-200;c.onLand=(c)=>helpGo(c,cab,f,no,cn,run,n+1)};return}}
+  if(p.kind==='floor'||!q){walkTo(c,p,fx(),(c)=>helpPoint(c,f,no,cn,run));return}
+  retry(900)}
+function afterSearch(){
+  if(hidden)return;const qi=document.getElementById('sq');const q=qi?qi.value.trim():'';if(!q)return;
+  const f=document.querySelector('.f.hit');
+  if(!f){
+    const sr=typeof scr==='function'?scr(q):[];
+    const a=nearest(VW/2,VH/2);if(!a)return;const b=chars.find(x=>x!==a&&x.mode==='ground');
+    a.plan=null;a.onArrive=null;
+    if(sr.length){
+      setAct(a,'shock',1.9);say(a,'ห๊ะ! '+sr[0].code+' ถูก SCRAP ไปแล้ว!',3.2);paperShower(a.x,a.y-a.hh,10);puffAt(a.x,a.y-30,3);
+      if(b){b.plan=null;b.onArrive=null;setTimeout(()=>{if(b.mode==='ground'){setAct(b,'dizzy',2.4);say(b,pick(['ส่ายหัวๆ ไม่อยู่ในแฟ้มแล้ว','ว้า~ โดนทิ้งไปแล้ว','ไม่อยู่ในตู้แล้วนะ']),3)}},500)}
+    }else{setAct(a,'dizzy',1.8);say(a,pick(['หาไม่เจออ่ะ~','ไม่มีเอกสารนี้นะ','พิมพ์ถูกรึเปล่า?']),2.6)}
+    return}
+  setTimeout(()=>{
+    const f2=document.querySelector('.f.hit');if(!f2||hidden)return;
+    const cab=f2.closest('.cabx');if(!cab)return;
+    const no=(f2.querySelector('.no')||{}).textContent||'',cn=(cab.id||'').replace('cx','');
+    const r=f2.getBoundingClientRect(),c=nearest(r.left,r.top)||chars.find(x=>x.mode==='ground');if(!c)return;
+    const run=++helpRun;helpGo(c,cab,f2,no,cn,run,0)},350)}
+if(typeof window.sub==='function'){const _sub=window.sub;window.sub=function(){const r=_sub.apply(this,arguments);clearArrow();helpRun++;setTimeout(afterSearch,260);return r}}
 /* ---------- loop ---------- */
 chars.push(newChar('girl',.2),newChar('boy',1.4));
 Promise.all(Object.keys(ATL).map(k=>new Promise(res=>{const im=new Image();im.onload=()=>{ATL[k].img=im;res()};im.onerror=res;im.src=ATL[k].src}))).then(()=>{last=now()});
-window.__pk={startTag,startBounce,paperShower,flashes,ATL,chars,plats:()=>plats,say,party,sulk,startFree,mischief,tryFree};
+window.__pk={afterSearch,helpGo,startTag,startBounce,paperShower,flashes,ATL,chars,plats:()=>plats,say,party,sulk,startFree,mischief,tryFree};
 let last=now(),ballT=22;
 function frame(){
   requestAnimationFrame(frame);
