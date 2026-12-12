@@ -67,7 +67,7 @@ main{flex:1}
 #toast div{background:#333;color:#fff;padding:9px 14px;border-left:5px solid #2e9d57;max-width:360px}#toast div.e{border-color:#d03a3a}
 #rt-status.on{background:#e8f5e9!important;color:#1b5e20!important}
 #rt-status.off{background:#ffebee!important;color:#b71c1c!important}
-.scrap{display:inline-block;background:#c0392b;color:#fff;font-weight:700;letter-spacing:.06em;padding:2px 8px;font-size:12px}.scrapf{color:#c0392b}
+.scrap{display:inline-block;background:#c0392b;color:#fff;font-weight:700;letter-spacing:.06em;padding:2px 8px;font-size:12px}.scrapf{color:#c0392b}.f{container-type:inline-size}.f .lv.lv{height:22px;box-sizing:border-box;padding:0 10px;justify-content:center;align-items:center;text-align:center;line-height:1;white-space:nowrap;font-size:min(8px,9.5cqw)}.f .lv.cf{font-weight:600}
 </style>
 <style>
 /* === OFFICE STYLE === */
@@ -180,12 +180,12 @@ tr[data-id]:hover{background:#f6f7f9}
 .sbx .bar{margin:0}
 </style></head><body>
 <nav>
-<a data-v="dash" onclick="go('dash')">DASHBOARD</a><a data-v="data" onclick="go('data')">DATA MANAGEMENT</a><a data-v="bk" onclick="go('bk')">BACKUP &amp; RESTORE</a><a data-v="man" onclick="go('man')">MANUAL</a>
+<a data-v="dash" onclick="go('dash')">DASHBOARD</a><a data-v="data" onclick="go('data')">DATA MANAGEMENT</a><a data-v="scrap" onclick="go('scrap')">SCRAP</a><a data-v="bk" onclick="go('bk')">BACKUP &amp; RESTORE</a><a data-v="man" onclick="go('man')">MANUAL</a>
 <div class="bar" style="padding:8px 12px"><button id="lEN" onclick="setLang('en')">EN</button><button id="lTH" onclick="setLang('th')">TH</button></div>
 </nav>
 <div class="wrap"><header><h1 id="proj">DOCUMENT DC2</h1>
 <span id="rt-status" style="font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;margin-left:10px;background:#fff8e1;color:#f57f17">CONNECTING...</span>
-<span class="sp"></span><span id="hdr-st" class="ok">SAVED</span><button id="bSave" class="pri" onclick="save()">SAVE CHANGES</button><button id="bDisc" onclick="discard()">DISCARD CHANGES</button></header><main id="main"></main><footer id="ver">UPD v1.4.8.12.26</footer></div>
+<span class="sp"></span><span id="hdr-st" class="ok">SAVED</span><button id="bSave" class="pri" onclick="save()">SAVE CHANGES</button><button id="bDisc" onclick="discard()">DISCARD CHANGES</button></header><main id="main"></main><footer id="ver">UPD V2.2.12.12.26</footer></div>
 <div id="ov1"></div><div id="ov2"></div><div id="toast"></div>
 <script id="manual" type="text/html"><h2>1. ภาพรวมของระบบ</h2>
 <p>ระบบนี้ใช้ทะเบียนเอกสารที่เก็บในแฟ้มภายในตู้เหล็กบานเลื่อน 2 ตู้ รวม 54 แฟ้ม (ตู้ 1 มี 24 แฟ้ม ตู้ 2 มี 30 แฟ้ม) แต่ละตู้มี 3 ชั้น คือชั้นบน ชั้นกลาง ชั้นล่าง ระบบจะบอกได้ว่าเอกสารแต่ละฉบับอยู่ตู้ไหน ชั้นไหน แฟ้มเบอร์อะไร และแฟ้มไหนใกล้เต็ม</p>
@@ -196,6 +196,7 @@ tr[data-id]:hover{background:#f6f7f9}
 
 
 <tr><td>DATA MANAGEMENT / จัดการข้อมูล</td><td>ตารางเอกสารทั้งหมด กรองข้อมูล แก้ไข ลบ ตรวจสอบข้อมูล</td></tr>
+<tr><td>SCRAP / เอกสาร SCRAP</td><td>รายการเอกสารที่ถูกลบออกจากแฟ้มแล้ว ค้นหาโค้ดเหล่านี้จะขึ้นสถานะ SCRAP ส่งออกเป็น Excel ได้</td></tr>
 <tr><td>BACKUP &amp; SETTINGS / สำรองและตั้งค่า</td><td>ส่งออก HTML และ Excel นำเข้า Excel กู้คืนข้อมูลสำรอง และตั้งค่าระบบ (อยู่ล่างสุดของหน้า)</td></tr>
 <tr><td>MANUAL / คู่มือ</td><td>คู่มือการใช้งานฉบับนี้</td></tr>
 </table>
@@ -280,12 +281,13 @@ tr[data-id]:hover{background:#f6f7f9}
 <h3>7.1 ส่งออก</h3>
 <ul>
 <li><span class="k">EXPORT HTML</span> ได้ไฟล์ <code>DOCUMENT_DC2.html</code> ที่ฝังข้อมูลไว้ในตัว เปิดดูได้ทันที</li>
-<li><span class="k">EXPORT EXCEL</span> ได้ไฟล์ชื่อมีวันที่ต่อท้าย เช่น <code>DOCUMENT_DC2_BACKUP_2026-12-08.xlsx</code> ประกอบด้วย 5 ชีท
+<li><span class="k">EXPORT EXCEL</span> ได้ไฟล์ชื่อมีวันที่ต่อท้าย เช่น <code>DOCUMENT_DC2_BACKUP_2026-12-08.xlsx</code> ประกอบด้วย 6 ชีท
 <table>
 <tr><th style="width:30%">ชีท</th><th>เนื้อหา</th></tr>
 <tr><td>DOCUMENT LIST</td><td>เอกสารทั้งหมด</td></tr>
 <tr><td>FOLDER INFORMATION</td><td>ข้อมูลทุกแฟ้ม ความจุ จำนวนเอกสาร สถานะ</td></tr>
 <tr><td>SYSTEM SETTINGS</td><td>ค่าตั้งค่าของระบบ</td></tr>
+<tr><td>SCRAP LIST</td><td>เอกสารที่ถูกลบออกจากแฟ้ม (สถานะ SCRAP) พร้อมวันที่ scrap และแฟ้มล่าสุด</td></tr>
 <tr><td>CABINET 1 / CABINET 2</td><td>แยกตามตู้ เรียงชั้นบน กลาง ล่าง แล้วตามเลขแฟ้ม แฟ้มที่ว่างจะแสดง (empty)</td></tr>
 </table></li>
 </ul>
@@ -370,8 +372,8 @@ const x=[a,b].filter(x=>x&&x.folders&&x.folders.length==54).sort((x,y)=>y.ts-x.t
 if(x&&!x.settings.mig){if(x.settings.near==null)x.settings.near=61;if(x.settings.full==null)x.settings.full=91;x.settings.mig=1}return x}
 let saved=load()||fresh(),W=CL(saved),V='dash',CF=0,ZM=1,Q='',HIT=new Set(),editing=false,curF=null,DM={},askFn=null,IMP=null;
 const dirty=()=>JSON.stringify(W)!==JSON.stringify(saved);
-const TR={en:{dash:'DASHBOARD',cab:'DOCUMENT CABINET',search:'SEARCH DOCUMENT',data:'DATA MANAGEMENT',bk:'BACKUP & SETTINGS',set:'SETTINGS',man:'MANUAL',save:'SAVE CHANGES',disc:'DISCARD CHANGES',sav:'SAVED',uns:'UNSAVED CHANGES'},
-th:{dash:'แดชบอร์ด',cab:'ตู้เอกสาร',search:'ค้นหาเอกสาร',data:'จัดการข้อมูล',bk:'สำรองและตั้งค่า',set:'ตั้งค่า',man:'คู่มือ',save:'บันทึกการแก้ไข',disc:'ยกเลิกการแก้ไข',sav:'บันทึกแล้ว',uns:'มีการแก้ไขที่ยังไม่บันทึก'}};
+const TR={en:{dash:'DASHBOARD',cab:'DOCUMENT CABINET',search:'SEARCH DOCUMENT',data:'DATA MANAGEMENT',scrap:'SCRAP',bk:'BACKUP & SETTINGS',set:'SETTINGS',man:'MANUAL',save:'SAVE CHANGES',disc:'DISCARD CHANGES',sav:'SAVED',uns:'UNSAVED CHANGES'},
+th:{dash:'แดชบอร์ด',cab:'ตู้เอกสาร',search:'ค้นหาเอกสาร',data:'จัดการข้อมูล',scrap:'เอกสาร SCRAP',bk:'สำรองและตั้งค่า',set:'ตั้งค่า',man:'คู่มือ',save:'บันทึกการแก้ไข',disc:'ยกเลิกการแก้ไข',sav:'บันทึกแล้ว',uns:'มีการแก้ไขที่ยังไม่บันทึก'}};
 let LG='en';try{LG=localStorage.getItem('dc2_lang')==='th'?'th':'en'}catch(e){}
 const t=k=>TR[LG][k];
 function setLang(l){LG=l;try{localStorage.setItem('dc2_lang',l)}catch(e){}render()}
@@ -407,9 +409,9 @@ addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue
 function go(v){V=v;if(v=='dash'){HIT=new Set();Q=''}render();scrollTo(0,0)}
 function render(){const hd=document.querySelector('header');if(hd)document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');const d=dirty();$('hdr-st').className=d?'bad':'ok';$('hdr-st').textContent=d?t('uns'):t('sav');applyLang();
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==V));$('proj').textContent=W.settings.name;$('main').innerHTML=VW[V]();if(curF)fmodal()}
-function fh(f){const s=st(f),n=f.name.length;return`<div class="f${HIT.has(f.id)?' hit':''}" data-id="${f.id}" style="--c:${f.color||W.settings.color}" title="${E(f.name)} - ${s.t}${f.level?' - '+f.level:''}"><i class="dot ${s.k}"></i><div class="lv ${f.level=='SECRET'?'sec':''}">${f.level=='SECRET'?'SEC.':f.level=='CONFIDENTIAL'?'CONF.':'&nbsp;'}</div><div class="nm"><span style="font-size:${n>24?9:n>14?11:13}px">${E(f.name)}</span></div><div class="no">NO.${f.no}</div></div>`}
+function fh(f){const s=st(f),n=f.name.length;return`<div class="f${HIT.has(f.id)?' hit':''}" data-id="${f.id}" style="--c:${f.color||W.settings.color}" title="${E(f.name)} - ${s.t}${f.level?' - '+f.level:''}"><i class="dot ${s.k}"></i><div class="lv ${f.level=='SECRET'?'sec':f.level=='CONFIDENTIAL'?'cf':''}">${f.level=='SECRET'?'SECRET':f.level=='CONFIDENTIAL'?'CONFIDENTIAL':'&nbsp;'}</div><div class="nm"><span style="font-size:${n>24?9:n>14?11:13}px">${E(f.name)}</span></div><div class="no">NO.${f.no}</div></div>`}
 function ctl(){return`<div class="bar"><b>VIEW</b>`+[[0,'ALL CABINETS'],[1,'CABINET 1'],[2,'CABINET 2']].map(a=>`<button class="${CF==a[0]?'pri':''}" onclick="CF=${a[0]};render()">${a[1]}</button>`).join('')+`<span class="sp"></span><button onclick="ZM=Math.max(.6,ZM-.1);render()">ZOOM OUT</button><button onclick="ZM=Math.min(1.6,ZM+.1);render()">ZOOM IN</button></div>
-<div class="bar mt"><i class="dot grn" style="position:static;display:inline-block"></i> Available <i class="dot yel" style="position:static;display:inline-block"></i> Near full <i class="dot red" style="position:static;display:inline-block"></i> Full <i class="dot g0" style="position:static;display:inline-block"></i> Not set <span style="margin-left:16px">CONF. = Confidential &nbsp; SEC. = Secret</span></div>`}
+<div class="bar mt"><i class="dot grn" style="position:static;display:inline-block"></i> Available <i class="dot yel" style="position:static;display:inline-block"></i> Near full <i class="dot red" style="position:static;display:inline-block"></i> Full <i class="dot g0" style="position:static;display:inline-block"></i> Not set </div>`}
 const OPEN={1:false,2:false};
 function tg(c){const o=OPEN[c];OPEN[1]=OPEN[2]=false;OPEN[c]=!o;[1,2].forEach(k=>{const x=document.getElementById('cx'+k),b=document.getElementById('dt'+k);if(x)x.classList.toggle('open',OPEN[k]);if(b)b.textContent=OPEN[k]?'CLOSE DOORS':'OPEN DOORS'})}
 function cabs(){const cs=CF?[CF]:[1,2];return`<div class="cabs" style="--fh:${170*ZM}px">`+cs.map(c=>{const fs=W.folders.filter(f=>f.cab==c);
@@ -422,7 +424,7 @@ VW.dash=()=>{const F=W.folders,n=F.reduce((a,f)=>a+f.docs.length,0),c=k=>F.filte
 const cards=[['FOLDERS',F.length],['DOCUMENTS',n],['AVAILABLE',c('grn')],['NEAR FULL',c('yel')],['FULL',c('red')],['NOT SET',c('g0')]];
 return`<div class="stats">${cards.map(a=>`<div class="stat"><b>${a[1]}</b><span>${a[0]}</span></div>`).join('')}</div>${VW.search()}`};
 VW.cab=()=>ctl()+cabs();
-VW.man=()=>`<div class="man"><div class="bar noprint"><h1 style="margin:0">คู่มือการใช้งาน</h1><span class="sp"></span><button class="pri" onclick="window.print()">PRINT / SAVE AS PDF</button></div><p class="mt">DOCUMENT DC2 · UPD v1.4.8.12.26 · ภาพหน้าจอใช้ข้อมูลตัวอย่าง</p>${$('manual').textContent}</div>`;
+VW.man=()=>`<div class="man"><div class="bar noprint"><h1 style="margin:0">คู่มือการใช้งาน</h1><span class="sp"></span><button class="pri" onclick="window.print()">PRINT / SAVE AS PDF</button></div><p class="mt">DOCUMENT DC2 · UPD V2.2.12.12.26 · ภาพหน้าจอใช้ข้อมูลตัวอย่าง</p>${$('manual').textContent}</div>`;
 const toks=q=>q.toLowerCase().split(/[\s\-_\/]+/).filter(Boolean),nz=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
 const mt=(c,q)=>{const l=c.toLowerCase();return toks(q).every(t=>l.includes(t))||nz(c).includes(nz(q))};
 const sc=(c,q)=>{const seg=c.toLowerCase().split(/[^a-z0-9]+/),t=toks(q);return t.filter(x=>seg.includes(x)).length*10+(c.toLowerCase().startsWith(q.toLowerCase())?5:0)};
@@ -512,6 +514,14 @@ function expH(){if(dirty())toast('UNSAVED CHANGES are not included in the export
 const h=SRC.replace(/(<script id="seed" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+JSON.stringify(saved).replace(/</g,'\\u003c')+b);
 dl(new Blob([h],{type:'text/html'}),'DOCUMENT_DC2.html');toast('EXPORT SUCCESSFULLY')}
 const noX=()=>{if(window.XLSX)return false;toast('EXCEL LIBRARY NOT LOADED (internet connection required)',1);return true};
+const HS=['Document Code','Status','Document Date','Scrap Date','Last Folder ID','Cabinet','Shelf','Folder Number','Folder Name','Confidentiality Level'];
+const scrapRows=X=>(X.scrap||[]).map(x=>{const f=X.folders.find(f=>f.id==x.fid)||{};return{'Document Code':x.code,'Status':'SCRAP','Document Date':x.date,'Scrap Date':x.at,'Last Folder ID':x.fid||'','Cabinet':f.cab||'','Shelf':f.shelf?SH[f.shelf]:'','Folder Number':f.no||'','Folder Name':f.name||'','Confidentiality Level':f.id?(f.level||'Blank'):''}});
+const scrapWs=X=>{const w=XLSX.utils.json_to_sheet(scrapRows(X),{header:HS});w['!cols']=HS.map(h=>({wch:Math.max(16,h.length+4)}));return w};
+function expScrap(){if(noX())return;const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,scrapWs(W),'SCRAP LIST');const nw=new Date();XLSX.writeFile(wb,'DOCUMENT_DC2_SCRAP_'+nw.getFullYear()+'-'+p2(nw.getMonth()+1)+'-'+p2(nw.getDate())+'.xlsx');toast('EXPORT SUCCESSFULLY')}
+function purgeScrap(i){const x=(W.scrap||[])[i];if(!x)return;ask('Remove SCRAP record '+x.code+' permanently?',()=>{W.scrap.splice(i,1);render();toast('SCRAP RECORD REMOVED (press SAVE to keep)')})}
+VW.scrap=()=>{const q=(DM.sq||'').toLowerCase(),all=W.scrap||[],r=all.map((x,i)=>({x,i})).filter(o=>!q||String(o.x.code).toLowerCase().includes(q)||nz(o.x.code).includes(nz(q)));
+return`<div class="card"><h3>SCRAP DOCUMENTS (${r.length} of ${all.length})</h3><div class="bar"><input placeholder="Search code" value="${E(DM.sq||'')}" onchange="DM.sq=this.value;render()"><button onclick="DM.sq='';render()">CLEAR</button><button class="pri" onclick="expScrap()">EXPORT SCRAP (EXCEL)</button></div><p class="mt">Documents removed from a folder are kept here and show <span class="scrap">SCRAP</span> when searched. Press SAVE CHANGES to keep this list.</p>
+${r.length?`<table><tr><th>#</th><th>Document Code</th><th>Status</th><th>Document Date</th><th>Scrap Date</th><th>Last Folder</th><th>Confidentiality</th><th>Action</th></tr>${r.map((o,k)=>{const f=W.folders.find(f=>f.id==o.x.fid);return`<tr><td>${k+1}</td><td>${E(o.x.code)}</td><td><span class="scrap">SCRAP</span></td><td>${fd(o.x.date)}</td><td>${fd(o.x.at)}</td><td>${f?`C${f.cab} ${SH[f.shelf]} NO.${f.no} ${E(f.name)}`:E(o.x.fid||'')}</td><td>${f?E(f.level)||'Blank':''}</td><td><button onclick="purgeScrap(${o.i})">REMOVE</button></td></tr>`}).join('')}</table>`:'<p>No scrap documents.</p>'}</div>`};
 function expX(){if(noX())return;if(dirty())toast('UNSAVED CHANGES are not included in the export',1);const X=saved,H1=['Document Code','Document Date','Cabinet','Shelf','Folder ID','Folder Number','Folder Name','Confidentiality Level'],
 H2=['Folder ID','Cabinet','Shelf','Folder Number','Folder Name','Confidentiality','Maximum Capacity','Current Document Count','Status'],a=[],b=[];
 X.folders.forEach(f=>{f.docs.forEach(d=>a.push({'Document Code':d.code,'Document Date':d.date,'Cabinet':f.cab,'Shelf':SH[f.shelf],'Folder ID':f.id,'Folder Number':f.no,'Folder Name':f.name,'Confidentiality Level':f.level||'Blank'}));
@@ -519,6 +529,7 @@ b.push({'Folder ID':f.id,'Cabinet':f.cab,'Shelf':SH[f.shelf],'Folder Number':f.n
 const s=X.settings,ws=(rows,H)=>{const w=XLSX.utils.json_to_sheet(rows,{header:H});w['!cols']=H.map(h=>({wch:Math.max(16,h.length+4)}));return w},
 w3=XLSX.utils.aoa_to_sheet([['Setting','Value'],['Project Name',s.name],['Near Full Threshold (%)',s.near==null?'NOT SET':s.near],['Full Threshold (%)',s.full==null?'NOT SET':s.full],['Date Format',s.fmt],['Default Folder Color',s.color],['Backup Before Import',s.bak?'YES':'NO'],['Last Saved',X.ts?new Date(X.ts).toISOString():'']]);w3['!cols']=[{wch:28},{wch:26}];
 const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws(a,H1),'DOCUMENT LIST');XLSX.utils.book_append_sheet(wb,ws(b,H2),'FOLDER INFORMATION');XLSX.utils.book_append_sheet(wb,w3,'SYSTEM SETTINGS');
+XLSX.utils.book_append_sheet(wb,scrapWs(X),'SCRAP LIST');
 const HC=['Shelf','Folder Number','Folder Name','Confidentiality Level','Document Code','Document Date'];
 [1,2].forEach(c=>{const rows=[];X.folders.filter(f=>f.cab==c).sort((p,q)=>'TMB'.indexOf(p.shelf)-'TMB'.indexOf(q.shelf)||p.no-q.no).forEach(f=>{
 if(!f.docs.length)rows.push({'Shelf':SH[f.shelf],'Folder Number':f.no,'Folder Name':f.name,'Confidentiality Level':f.level||'Blank','Document Code':'(empty)','Document Date':''});
@@ -557,7 +568,7 @@ const PASS='23241';let UNL=false;
 function askPass(cb){askFn=cb;show('ov2',`<div class="dlg"><h3>ENTER PASSCODE</h3><label>Passcode</label><input id="pw" type="password" inputmode="numeric" autocomplete="off" onkeydown="if(event.key=='Enter')pwOk()"><div class="bar"><button class="pri" onclick="pwOk()">OK</button><button onclick="hide('ov2')">CANCEL</button></div></div>`);setTimeout(()=>{const e=$('pw');if(e)e.focus()},30)}
 function pwOk(){if($('pw').value===PASS){UNL=true;const f=askFn;hide('ov2');f()}else{toast('WRONG PASSCODE',1);$('pw').value=''}}
 function guard(fn){return function(...a){if(UNL)return fn.apply(this,a);askPass(()=>fn.apply(this,a))}}
-['addDoc','addMany','editDoc','delDoc','editF','saveSet','impFile','restore'].forEach(n=>{window[n]=guard(window[n])});
+['addDoc','addMany','editDoc','delDoc','purgeScrap','editF','saveSet','impFile','restore'].forEach(n=>{window[n]=guard(window[n])});
 
 /* === CLOUD LOAD + REALTIME (added only) === */
 (async function(){
